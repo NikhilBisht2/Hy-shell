@@ -1,0 +1,10 @@
+# build outputs
+shell
+shell-asan
+shell-cov
+*.o
+
+# coverage data
+*.gcda
+*.gcno
+*.gcov

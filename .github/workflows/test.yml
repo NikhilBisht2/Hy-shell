@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Build, test, coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install readline
+        run: sudo apt-get update && sudo apt-get install -y libreadline-dev
+
+      - name: Build (warnings are errors)
+        run: make EXTRA_CFLAGS=-Werror
+
+      - name: Run tests
+        run: make test
+
+      - name: Coverage
+        run: make coverage
+
+  sanitizers:
+    name: AddressSanitizer + UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install readline
+        run: sudo apt-get update && sudo apt-get install -y libreadline-dev
+
+      - name: Run tests under sanitizers
+        run: make asan
